@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inicio · Centro de Eventos</title>
+<link rel="stylesheet" href="Estilo/style.css">
+<script defer src="Js/main.js"></script>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0; padding: 0;
+    background: #f4f6f9; color: #333;
+  }
+  header {
+    background: #1e1e2f; color: white;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    padding: 15px 0;
+  }
+  .container { width: 90%; max-width: 900px; margin: auto; }
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav a {
+    color: white; text-decoration: none; margin-left: 15px;
+    transition: color 0.3s;
+  }
+  .nav a:hover { color: #ffd43b; }
+  .brand span { font-weight: bold; font-size: 1.3em; }
+
+  .admin-btn {
+    background: #ffd43b;
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  .admin-btn:hover { background: #fff; color: #000; }
+
+  .hero { text-align: center; padding: 40px 0; }
+  .hero img { max-width: 100%; border-radius: 16px; }
+  .btn {
+    background: #1e1e2f; color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .btn:hover { background: #ffd43b; color: black; }
+
+  .grid {
+    display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
+  }
+  .card {
+    background: white; padding: 20px; border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    width: 280px;
+  }
+  .footer {
+    background: #1e1e2f; color: white;
+    text-align: center; padding: 15px 0;
+    margin-top: 40px;
+  }
+
+  /* ====== MODALES ====== */
+  .modal {
+    display: none;
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center; align-items: center;
+    z-index: 1000;
+  }
+  .modal-content {
+    background: white;
+    width: 90%; max-width: 700px;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .modal-content h2 {
+    margin-top: 0; text-align: center; color: #1e1e2f;
+  }
+  .close-btn {
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    float: right;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+  }
+  th {
+    background: #ffd43b;
+  }
+
+  /* LOGIN MODAL */
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .login-form input {
+    width: 80%;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .login-form button {
+    background: #1e1e2f;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .login-form button:hover {
+    background: #ffd43b; color: #000;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand"><span>Centro de Eventos</span></div>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="Paginas/programacion.html">Programación</a>
+      <a href="Paginas/reserva.html">Reserva y compra</a>
+      <a href="#" class="admin-btn" id="btnAdmin">Administrador</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <img src="Imagenes/DA15.jpg" alt="Banner" style="width:45%;border-radius:16px;">
+    <h1>Centro de ventas de eventos</h1>
+    <p>Rápido, fácil y sencillo. Programa, reserva y paga en un solo lugar.</p>
+    <a class="btn" href="Paginas/programacion.html">Ver eventos</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2>¿Quiénes somos?</h2>
+    <div class="grid">
+      <article class="card"><div class="card-body">
+        <h3>¿Qué hacemos?</h3>
+        <p>Gestionamos la venta de entradas para eventos y conciertos en Bolivia con procesos rápidos y seguros.</p>
+      </div></article>
+      <article class="card"><div class="card-body">
+        <h3>¿Cómo te ayudamos?</h3>
+        <p>Centralizamos programación, reservas y pagos en un solo lugar, con confirmación al instante.</p>
+      </div></article>
+      <article class="card"><div class="card-body">
+        <h3>¿Por qué elegirnos?</h3>
+        <p>Experiencia, soporte cercano y opciones de pago (QR, tarjeta, Tigo Money).</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">© 2025 Centro de Eventos</div>
+</footer>
+
+<!-- MODAL LOGIN ADMIN -->
+<div class="modal" id="modalLogin">
+  <div class="modal-content">
+    <button class="close-btn" id="cerrarLogin">Cerrar</button>
+    <h2>🔒 Ingreso de Administrador</h2>
+    <form class="login-form" id="formLogin">
+      <input type="text" id="usuario" placeholder="Usuario" required>
+      <input type="password" id="contrasena" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+    </form>
+    <p id="mensajeError" style="color:red;text-align:center;display:none;">Usuario o contraseña incorrectos</p>
+  </div>
+</div>
+
+<!-- PANEL ADMINISTRADOR -->
+<div class="modal" id="modalAdmin">
+  <div class="modal-content">
+    <button class="close-btn" id="cerrarModal">Cerrar</button>
+    <h2>📋 Panel del Administrador</h2>
+    <p>Aquí puedes ver todas las reservas realizadas.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Ciudad</th>
+          <th>Evento</th>
+          <th>Plan</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="tablaReservas">
+        <tr><td colspan="5">No hay reservas registradas todavía.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// === REFERENCIAS ===
+const btnAdmin = document.getElementById('btnAdmin');
+const modalLogin = document.getElementById('modalLogin');
+const modalAdmin = document.getElementById('modalAdmin');
+const cerrarLogin = document.getElementById('cerrarLogin');
+const cerrarModal = document.getElementById('cerrarModal');
+const formLogin = document.getElementById('formLogin');
+const mensajeError = document.getElementById('mensajeError');
+
+// === ABRIR LOGIN ===
+btnAdmin.addEventListener('click', (e) => {
+  e.preventDefault();
+  modalLogin.style.display = 'flex';
+});
+
+// === CERRAR MODALES ===
+cerrarLogin.addEventListener('click', ()=> modalLogin.style.display='none');
+cerrarModal.addEventListener('click', ()=> modalAdmin.style.display='none');
+window.addEventListener('click', (e)=>{
+  if(e.target===modalLogin) modalLogin.style.display='none';
+  if(e.target===modalAdmin) modalAdmin.style.display='none';
+});
+
+// === VALIDAR LOGIN ===
+formLogin.addEventListener('submit', (e)=>{
+  e.preventDefault();
+  const user = document.getElementById('usuario').value;
+  const pass = document.getElementById('contrasena').value;
+
+  if(user === "pablo" && pass === "pablo123") {
+    modalLogin.style.display = 'none';
+    cargarReservas();
+    modalAdmin.style.display = 'flex';
+    mensajeError.style.display = 'none';
+  } else {
+    mensajeError.style.display = 'block';
+  }
+});
+
+// === CARGAR RESERVAS ===
+function cargarReservas() {
+  const reservas = JSON.parse(localStorage.getItem('reservas')) || [];
+  const tbody = document.getElementById('tablaReservas');
+  tbody.innerHTML = "";
+
+  if (reservas.length === 0) {
+    tbody.innerHTML = "<tr><td colspan='5'>No hay reservas registradas todavía.</td></tr>";
+    return;
+  }
+
+  reservas.forEach(r => {
+    const fila = document.createElement('tr');
+    fila.innerHTML = `
+      <td>${r.nombre}</td>
+      <td>${r.ciudad}</td>
+      <td>${r.evento}</td>
+      <td>${r.plan}</td>
+      <td>${r.total}</td>`;
+    tbody.appendChild(fila);
+  });
+}
+</script>
+</body>
+</html>
+
+

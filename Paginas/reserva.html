@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva y Compra · Centro de Eventos</title>
+<link rel="stylesheet" href="../Estilo/style.css">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9fafc;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 15px 0;
+  }
+  .container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+  }
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    text-align: center;
+    color: #2c3e50;
+  }
+  form {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+  .planes {
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+    justify-content: space-around;
+  }
+  .plan {
+    background: #ecf0f1;
+    border-radius: 10px;
+    padding: 15px;
+    width: 30%;
+    text-align: center;
+    box-shadow: 0 0 4px rgba(0,0,0,0.1);
+  }
+  .plan:hover {
+    background: #dfe6e9;
+  }
+  .btn {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+  }
+  .btn:hover {
+    background-color: #2980b9;
+  }
+  .pago {
+    text-align: center;
+    margin-top: 30px;
+  }
+  footer {
+    background-color: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 40px;
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand"><span>Centro de Eventos</span></div>
+    <nav>
+      <a href="../index.html">Inicio</a>
+      <a href="programacion.html">Programación</a>
+      <a href="reserva.html">Reserva y compra</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1>Reserva y Compra</h1>
+
+  <form id="formReserva">
+    <label for="nombre">Nombre completo:</label>
+    <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+
+    <label for="ciudad">Ciudad:</label>
+    <select id="ciudad">
+      <option value="Santa Cruz">Santa Cruz</option>
+      <option value="La Paz">La Paz</option>
+      <option value="Cochabamba">Cochabamba</option>
+      <option value="Sucre">Sucre</option>
+      <option value="Oruro">Oruro</option>
+      <option value="Tarija">Tarija</option>
+      <option value="Beni">Beni</option>
+      <option value="Pando">Pando</option>
+    </select>
+
+    <label for="evento">Selecciona el evento:</label>
+    <select id="evento">
+      <option value="Concierto de Rock">Concierto de Rock</option>
+      <option value="Festival Gastronómico">Festival Gastronómico</option>
+      <option value="Feria Tecnológica">Feria Tecnológica</option>
+      <option value="Show de Humor">Show de Humor</option>
+      <option value="Obra de Teatro">Obra de Teatro</option>
+    </select>
+
+    <h3>Elige tu plan:</h3>
+    <div class="planes">
+      <div class="plan">
+        <input type="radio" name="plan" id="plan1" value="Económico" data-amount="50">
+        <label for="plan1">Económico<br><b>50 Bs</b></label>
+      </div>
+      <div class="plan">
+        <input type="radio" name="plan" id="plan2" value="Estándar" data-amount="100">
+        <label for="plan2">Estándar<br><b>100 Bs</b></label>
+      </div>
+      <div class="plan">
+        <input type="radio" name="plan" id="plan3" value="VIP" data-amount="200">
+        <label for="plan3">VIP<br><b>200 Bs</b></label>
+      </div>
+    </div>
+
+    <div class="pago">
+      <button class="btn" id="btnIrPagar">Ir a pagar</button>
+    </div>
+  </form>
+
+  <section id="pago" class="pago">
+    <h2>Método de Pago</h2>
+    <p>Escanea este código QR para completar tu pago:</p>
+    <img src="../imagenes/qr.jpg" alt="QR de pago" style="width:200px;border-radius:8px;">
+  </section>
+</main>
+
+<footer>
+  © 2025 Centro de Eventos
+</footer>
+
+<script>
+// === GUARDAR RESERVA EN LOCALSTORAGE PARA ADMIN ===
+document.getElementById('btnIrPagar').addEventListener('click', (e)=>{
+  e.preventDefault();
+
+  const nombre = document.getElementById('nombre').value.trim();
+  const ciudad = document.getElementById('ciudad').value;
+  const evento = document.getElementById('evento').value;
+  const planSel = document.querySelector('input[name="plan"]:checked');
+  const plan = planSel ? planSel.value : "—";
+  const total = planSel ? planSel.dataset.amount + " Bs" : "0 Bs";
+
+  if(nombre === "") {
+    alert("Por favor ingresa tu nombre antes de continuar.");
+    return;
+  }
+
+  const nuevaReserva = { nombre, ciudad, evento, plan, total };
+
+  let reservas = JSON.parse(localStorage.getItem('reservas')) || [];
+  reservas.push(nuevaReserva);
+  localStorage.setItem('reservas', JSON.stringify(reservas));
+
+  alert("✅ Tu reserva ha sido registrada correctamente.");
+
+  document.getElementById('pago').scrollIntoView({ behavior: "smooth" });
+});
+</script>
+</body>
+</html>
